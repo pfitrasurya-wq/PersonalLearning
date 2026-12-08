@@ -1,0 +1,45 @@
+<!-- ==================== STUDY CASES ==================== -->
+<div class="page" id="page-studycases">
+  <div class="toolbar" style="margin-bottom:12px;">
+    <div>
+      <div style="font-size:15px;font-weight:700;color:var(--text);">Study Case Generator</div>
+      <div style="font-size:12px;color:var(--text-muted);">AI akan membuat studi kasus sesuai skill, bahasa & level yang
+        kamu pilih</div>
+    </div>
+    <select class="form-select" style="width:auto;font-size:13px;margin-left:auto;" id="scGenSubject">
+      <option value="any">🎲 Acak Semua</option>
+      <option value="programming">💻 Programming</option>
+      <option value="japanese">🌸 Bahasa Jepang</option>
+      <option value="english">🇬🇧 Bahasa Inggris</option>
+    </select>
+    <select class="form-select" style="width:auto;font-size:13px;" id="scGenDifficulty">
+      <option value="any">Semua Level</option>
+      <option value="1">⭐ Beginner</option>
+      <option value="2">⭐⭐ Intermediate</option>
+      <option value="3">⭐⭐⭐ Advanced</option>
+    </select>
+    <button class="btn-primary" onclick="generateStudyCase()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path
+          d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+      </svg>
+      Generate dengan AI
+    </button>
+  </div>
+  <div class="filter-tabs" id="scFilterTabs" style="margin-bottom:16px;">
+    <div class="filter-tab active" onclick="filterStudyCases('all',this)">Semua</div>
+    <div class="filter-tab" onclick="filterStudyCases('programming',this)">💻 Programming</div>
+    <div class="filter-tab" onclick="filterStudyCases('japanese',this)">🌸 Bahasa Jepang</div>
+    <div class="filter-tab" onclick="filterStudyCases('english',this)">🇬🇧 Bahasa Inggris</div>
+  </div>
+  <div class="ai-typing" id="aiTyping">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      style="width:18px;height:18px;color:var(--accent);">
+      <path
+        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+    </svg>
+    <span>AI sedang menganalisis skill kamu dan membuat studi kasus yang sesuai...</span>
+    <div class="dot-pulse"><span></span><span></span><span></span></div>
+  </div>
+  <div id="scList"></div>
+</div>

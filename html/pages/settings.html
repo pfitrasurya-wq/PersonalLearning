@@ -1,0 +1,94 @@
+<!-- ==================== SETTINGS ==================== -->
+<div class="page" id="page-settings">
+  <div class="settings-section">
+    <div class="settings-section-title">👤 Profil</div>
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+      <div
+        style="width:60px;height:60px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;"
+        id="profileAvatar">RZ</div>
+      <div>
+        <div style="font-size:15px;font-weight:700;color:var(--text);" id="profileUsername">Reza</div>
+        <div style="font-size:13px;color:var(--text-muted);" id="profileEmail">5240311055</div>
+        <div class="badge blue" style="margin-top:4px;" id="profileLevelBadge">⭐ Learner · Level 7</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nama Tampilan</label>
+      <input type="text" class="form-input" placeholder="Nama yang ingin ditampilkan (misal: Reza Pratama)"
+        id="displayNameInput" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bio Singkat</label>
+      <input type="text" class="form-input" placeholder="Mahasiswa Informatika · Suka belajar bahasa Jepang"
+        id="bioInput" />
+    </div>
+    <button class="btn-primary" onclick="saveProfile()">💾 Simpan Profil</button>
+  </div>
+  <div class="settings-section">
+    <div class="settings-section-title">🎨 Tampilan</div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Mode Gelap</div>
+        <div class="settings-sub">Ubah tampilan ke mode gelap</div>
+      </div>
+      <div class="toggle" id="darkModeToggle" onclick="toggleDarkMode(this)">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Notifikasi Harian</div>
+        <div class="settings-sub">Ingatkan waktu belajar sesuai jam di bawah</div>
+      </div>
+      <div class="toggle on" id="notifToggle" onclick="toggleNotif(this)">
+        <div class="toggle-thumb" style="left:20px"></div>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Animasi</div>
+        <div class="settings-sub">Efek transisi halaman</div>
+      </div>
+      <div class="toggle on" id="animToggle" onclick="toggleAnim(this)">
+        <div class="toggle-thumb" style="left:20px"></div>
+      </div>
+    </div>
+  </div>
+  <div class="settings-section">
+    <div class="settings-section-title">🔔 Pengingat</div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Waktu Belajar Harian</div>
+        <div class="settings-sub" id="reminderStatus">Pengingat aktif setiap jam ini</div>
+      </div>
+      <input type="time" class="form-input" value="07:00" style="width:110px;" id="reminderTimeInput"
+        onchange="updateReminderTime(this.value)" />
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Target Vocabulary Harian</div>
+        <div class="settings-sub" id="vocabTargetStatus">0/10 kata hari ini</div>
+      </div>
+      <input type="number" class="form-input" value="10" style="width:80px;" min="1" max="50" id="vocabTargetInput"
+        onchange="updateVocabTarget(this.value)" />
+    </div>
+  </div>
+  <div class="settings-section">
+    <div class="settings-section-title">🔒 Keamanan</div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Ganti Password</div>
+        <div class="settings-sub">Password diatur oleh admin lewat Firebase Console, bukan self-service</div>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Logout</div>
+        <div class="settings-sub">Keluar dari akun</div>
+      </div>
+      <button
+        style="background:#fee2e2;color:#991b1b;border:none;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;"
+        onclick="logoutUser()">Logout</button>
+    </div>
+  </div>
+</div>

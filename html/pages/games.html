@@ -1,0 +1,53 @@
+<!-- ==================== GAMES ==================== -->
+<div class="page" id="page-games">
+  <div id="gameMenu">
+    <div class="game-grid">
+      <div class="game-card" onclick="startGame('flashcard')">
+        <div class="game-icon-wrap" style="background:#dbeafe;">🃏</div>
+        <div class="game-name">Flashcard</div>
+        <div class="game-desc">Klik kartu untuk lihat arti</div>
+      </div>
+      <div class="game-card" onclick="startGame('match')">
+        <div class="game-icon-wrap" style="background:#dcfce7;">🔗</div>
+        <div class="game-name">Vocabulary Match</div>
+        <div class="game-desc">Cocokkan kata dengan arti</div>
+      </div>
+      <div class="game-card" onclick="startGame('typing')">
+        <div class="game-icon-wrap" style="background:#ede9fe;">⌨️</div>
+        <div class="game-name">Typing Challenge</div>
+        <div class="game-desc">Ketik arti yang benar</div>
+      </div>
+      <div class="game-card" onclick="startGame('speed')">
+        <div class="game-icon-wrap" style="background:#fef3c7;">⚡</div>
+        <div class="game-name">Speed Quiz</div>
+        <div class="game-desc">Jawab sebanyak mungkin dalam 60 detik</div>
+      </div>
+      <div class="game-card" onclick="startGame('memory')">
+        <div class="game-icon-wrap" style="background:#fce7f3;">🧠</div>
+        <div class="game-name">Memory Card</div>
+        <div class="game-desc">Temukan pasangan kata & arti</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+        </svg> Riwayat Skor</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+        <div style="text-align:center;padding:10px;background:var(--bg);border-radius:8px;">
+          <div style="font-size:20px;font-weight:700;color:var(--text);">92%</div>
+          <div style="font-size:11px;color:var(--text-muted);">Akurasi Flashcard</div>
+        </div>
+        <div style="text-align:center;padding:10px;background:var(--bg);border-radius:8px;">
+          <div style="font-size:20px;font-weight:700;color:var(--text);">18</div>
+          <div style="font-size:11px;color:var(--text-muted);">Skor Speed Quiz</div>
+        </div>
+        <div style="text-align:center;padding:10px;background:var(--bg);border-radius:8px;">
+          <div style="font-size:20px;font-weight:700;color:var(--text);">48</div>
+          <div style="font-size:11px;color:var(--text-muted);">Game Dimainkan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="gameArea" style="display:none;"></div>
+</div>

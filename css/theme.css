@@ -1,0 +1,174 @@
+/* Aturan responsive, mode gelap (dark mode), dan toggle animasi */
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 56px;
+  }
+
+  .sidebar-logo .logo-text,
+  .sidebar-logo .logo-sub,
+  .nav-item span,
+  .nav-label,
+  .nav-badge,
+  .user-card {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .task-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dash-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .content {
+    padding: 12px;
+  }
+
+  .topbar-search {
+    display: none;
+  }
+}
+
+/* ===== DARK MODE ===== */
+html.dark {
+  --bg: #0e1320;
+  --bg-card: #171d2c;
+  --text: #e8eaf0;
+  --text-muted: #9aa3b8;
+  --text-light: #6b7589;
+  --border: #2a3145;
+  --border-hover: #3a4258;
+  --accent-light: rgba(79, 126, 248, 0.16);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+html.dark body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html.dark .topbar {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+html.dark .content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .icon-btn {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+html.dark .icon-btn:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html.dark .topbar-search {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+html.dark .form-input,
+html.dark .form-select,
+html.dark .form-textarea,
+html.dark .search-bar input {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html.dark .form-select option {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+html.dark .modal {
+  background: var(--bg-card);
+}
+
+html.dark .btn-outline {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.dark .btn-outline:hover {
+  background: var(--bg);
+}
+
+html.dark .filter-tab {
+  color: var(--text-muted);
+}
+
+html.dark .badge.gray {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+html.dark .task-card,
+html.dark .vocab-item,
+html.dark .sc-card,
+html.dark .ach-card,
+html.dark .settings-section,
+html.dark .stat-card,
+html.dark .note-card,
+html.dark .goal-card,
+html.dark .analytics-stat {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+html.dark .grammar-q,
+html.dark .grammar-card {
+  background: var(--bg-card);
+}
+
+html.dark .quiz-opt {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.dark ::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Animasi toggle: disable all transitions/animations when turned off */
+html.no-anim,
+html.no-anim * {
+  transition: none !important;
+  animation: none !important;
+}

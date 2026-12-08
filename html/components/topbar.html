@@ -1,0 +1,43 @@
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div>
+      <div class="page-title" id="pageTitle">Dashboard</div>
+    </div>
+  </div>
+  <div class="topbar-search" style="position:relative;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+    <input type="text" placeholder="Cari notes, tasks, vocabulary, goals..." id="globalSearch"
+      oninput="handleSearch(this.value)" onkeydown="if(event.key==='Escape')closeSearchDropdown()" />
+    <div id="globalSearchResults"
+      style="display:none;position:absolute;top:38px;left:0;width:340px;max-height:380px;overflow-y:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-md);z-index:500;padding:6px;">
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="xp-chip" id="syncStatus" title="Status sinkronisasi" style="cursor:pointer;" onclick="manualSync()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 2v6h-6" />
+        <path d="M3 12a9 9 0 0115-6.7L21 8" />
+        <path d="M3 22v-6h6" />
+        <path d="M21 12a9 9 0 01-15 6.7L3 16" />
+      </svg>
+      <span id="syncStatusText">Menyambungkan...</span>
+    </div>
+    <div class="xp-chip">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+      </svg>
+      <span id="xpDisplay">1,240 XP</span>
+    </div>
+    <div class="icon-btn" title="Notifikasi" onclick="showNotif()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+        <path d="M13.73 21a2 2 0 01-3.46 0" />
+      </svg>
+    </div>
+    <div class="topbar-avatar" title="Profile" id="topbarAvatar">RZ</div>
+  </div>
+</header>

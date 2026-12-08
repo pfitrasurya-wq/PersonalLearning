@@ -1,0 +1,26 @@
+<!-- ==================== RESOURCES ==================== -->
+<div class="page" id="page-resources">
+  <div class="toolbar">
+    <div class="search-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg><input type="text" placeholder="Cari resources..." oninput="filterResourcesSearch(this.value)" /></div>
+    <select class="form-select" style="width:auto;" onchange="filterResourcesType(this.value)" id="resTypeFilter">
+      <option value="all">Semua Tipe</option>
+      <option value="YouTube">YouTube</option>
+      <option value="Artikel">Artikel</option>
+      <option value="PDF">PDF</option>
+      <option value="Ebook">Ebook</option>
+      <option value="Dokumentasi">Dokumentasi</option>
+    </select>
+    <button class="btn-primary" onclick="openAddResource()">+ Tambah</button>
+  </div>
+  <div class="filter-tabs" id="resFilterTabs">
+    <div class="filter-tab active" onclick="filterResourcesStatus('all',this)">Semua</div>
+    <div class="filter-tab" onclick="filterResourcesStatus('not-started',this)">Not Started</div>
+    <div class="filter-tab" onclick="filterResourcesStatus('reading',this)">Reading</div>
+    <div class="filter-tab" onclick="filterResourcesStatus('completed',this)">Completed</div>
+  </div>
+  <div class="filter-tabs" id="resCatTabs" style="margin-bottom:16px;"></div>
+  <div id="resourcesList"></div>
+</div>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PLOS — Personal Learning OS</title>
+<!-- Stylesheets -->
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== MODALS & LOGIN SCREEN ===== -->
+<div data-include="html/components/modals.html"></div>
+<div data-include="html/components/login.html"></div>
+
+<!-- ===== APP ===== -->
+<div class="app" id="appRoot" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <div data-include="html/components/sidebar.html"></div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TOPBAR -->
+    <div data-include="html/components/topbar.html"></div>
+
+    <!-- CONTENT AREA (tiap menu dipisah per file di html/pages/) -->
+    <div class="content">
+      <div data-include="html/pages/dashboard.html"></div>
+      <div data-include="html/pages/knowledge.html"></div>
+      <div data-include="html/pages/tasks.html"></div>
+      <div data-include="html/pages/roadmap.html"></div>
+      <div data-include="html/pages/goals.html"></div>
+      <div data-include="html/pages/vocabulary.html"></div>
+      <div data-include="html/pages/games.html"></div>
+      <div data-include="html/pages/grammar.html"></div>
+      <div data-include="html/pages/studycases.html"></div>
+      <div data-include="html/pages/projects.html"></div>
+      <div data-include="html/pages/portfolio.html"></div>
+      <div data-include="html/pages/resources.html"></div>
+      <div data-include="html/pages/analytics.html"></div>
+      <div data-include="html/pages/achievements.html"></div>
+      <div data-include="html/pages/settings.html"></div>
+      <div data-include="html/pages/secondbrain.html"></div>
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- External CDN Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/SheetJS/0.18.5/xlsx.full.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<!-- Config -->
+<script src="js/config/firebase.js"></script>
+
+<!-- Core: State & Utilities -->
+<script src="js/core/state.js"></script>
+<script src="js/core/utils.js"></script>
+
+<!-- Feature Modules -->
+<script src="js/modules/dashboard.js"></script>
+<script src="js/modules/knowledge.js"></script>
+<script src="js/modules/tasks.js"></script>
+<script src="js/modules/roadmap.js"></script>
+<script src="js/modules/goals.js"></script>
+<script src="js/modules/vocabulary.js"></script>
+<script src="js/modules/games.js"></script>
+<script src="js/modules/grammar.js"></script>
+<script src="js/modules/studycases.js"></script>
+<script src="js/modules/projects.js"></script>
+<script src="js/modules/portfolio.js"></script>
+<script src="js/modules/resources.js"></script>
+<script src="js/modules/analytics.js"></script>
+<script src="js/modules/achievements.js"></script>
+<script src="js/modules/secondbrain.js"></script>
+
+<!-- Core: Cloud Sync, Auth & HTML Partial Loader (loader dijalankan paling akhir) -->
+<script src="js/core/sync.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/loader.js"></script>
+</body>
+</html>

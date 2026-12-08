@@ -1,0 +1,246 @@
+<!-- ===== SECOND BRAIN PAGE ===== -->
+<div class="page" id="page-secondbrain">
+  <div class="filter-tabs" id="sbTabs" style="margin-bottom:16px;flex-wrap:wrap;">
+    <div class="filter-tab active" onclick="switchSB('journal',this)">📓 Journal</div>
+    <div class="filter-tab" onclick="switchSB('forgot',this)">🔥 Aku Lupa Apa?</div>
+    <div class="filter-tab" onclick="switchSB('weakness',this)">🎯 Weakness</div>
+    <div class="filter-tab" onclick="switchSB('connection',this)">🔗 Connection</div>
+    <div class="filter-tab" onclick="switchSB('monthly',this)">🏆 Monthly Review</div>
+    <div class="filter-tab" onclick="switchSB('timer',this)">⏱️ Focus Timer</div>
+    <div class="filter-tab" onclick="switchSB('skillmap',this)">🗺️ Skill Map</div>
+    <div class="filter-tab" onclick="switchSB('milestone',this)">🚀 Milestone</div>
+    <div class="filter-tab" onclick="switchSB('inbox',this)">🎓 Semester Manager</div>
+    <div class="filter-tab" onclick="switchSB('career',this)">🎓 Career Mode</div>
+    <div class="filter-tab" onclick="switchSB('portfolio',this)">💼 Portfolio Score</div>
+  </div>
+
+  <!-- 1. Learning Journal -->
+  <div class="sb-section" id="sb-journal">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title">📓 Tulis Journal Hari Ini</div>
+      <div class="form-group"><label class="form-label">Hari ini belajar apa?</label><textarea class="form-textarea"
+          rows="2" id="jLearned" placeholder="OOP Java, Kanji N4..."></textarea></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Yang dipahami</label><textarea class="form-textarea" rows="2"
+            id="jUnderstood" placeholder="Class, Object..."></textarea></div>
+        <div class="form-group"><label class="form-label">Yang belum dipahami</label><textarea class="form-textarea"
+            rows="2" id="jNotUnderstood" placeholder="Interface..."></textarea></div>
+      </div>
+      <div class="form-group"><label class="form-label">Rencana besok</label><textarea class="form-textarea" rows="2"
+          id="jPlan" placeholder="Belajar Interface..."></textarea></div>
+      <button class="btn-primary" onclick="saveJournal()">💾 Simpan Journal</button>
+    </div>
+    <div id="journalList"></div>
+  </div>
+
+  <!-- 2. Aku Lupa Apa? (spaced repetition) -->
+  <div class="sb-section" id="sb-forgot" style="display:none;">
+    <div class="card">
+      <div class="card-title">🔥 Materi yang Sudah Lama Tidak Direview</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Mirip spaced repetition — skill yang lama
+        gak disentuh paling berisiko kelupaan.</div>
+      <div id="forgotList"></div>
+    </div>
+  </div>
+
+  <!-- 3. Weakness Detector -->
+  <div class="sb-section" id="sb-weakness" style="display:none;">
+    <div class="card">
+      <div class="card-title">🎯 Weakness Detector</div>
+      <div id="weaknessList" style="margin-bottom:16px;"></div>
+      <div style="background:var(--accent-light);border-radius:10px;padding:14px;">
+        <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">Fokus minggu ini</div>
+        <div style="font-size:13px;color:var(--text);" id="weaknessSuggestion">-</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Knowledge Connection -->
+  <div class="sb-section" id="sb-connection" style="display:none;">
+    <div class="card">
+      <div class="card-title">🔗 Knowledge Connection</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Catatan yang berbagi tag akan terhubung
+        otomatis. Klik catatan untuk lihat keterkaitannya.</div>
+      <div id="connectionList"></div>
+    </div>
+  </div>
+
+  <!-- 6. Monthly Review -->
+  <div class="sb-section" id="sb-monthly" style="display:none;">
+    <div class="card">
+      <div class="card-title" id="monthlyTitle">🏆 Monthly Review</div>
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="analytics-stat">
+          <div class="analytics-val" id="mrNotes">0</div>
+          <div class="analytics-label">Catatan</div>
+        </div>
+        <div class="analytics-stat">
+          <div class="analytics-val" id="mrVocab">0</div>
+          <div class="analytics-label">Vocabulary</div>
+        </div>
+        <div class="analytics-stat">
+          <div class="analytics-val" id="mrQuiz">0</div>
+          <div class="analytics-label">Quiz</div>
+        </div>
+        <div class="analytics-stat">
+          <div class="analytics-val" id="mrCases">0</div>
+          <div class="analytics-label">Study Case</div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Pencapaian terbesar bulan ini</label><input type="text"
+          class="form-input" id="mrAchievement" placeholder="Belajar REST API" /></div>
+      <div class="form-group"><label class="form-label">Yang perlu diperbaiki</label><input type="text"
+          class="form-input" id="mrImprove" placeholder="Bahasa Inggris" /></div>
+      <button class="btn-primary" onclick="saveMonthlyReview()">💾 Simpan Review</button>
+    </div>
+  </div>
+
+  <!-- 7. Focus Timer -->
+  <div class="sb-section" id="sb-timer" style="display:none;">
+    <div class="card" style="text-align:center;max-width:380px;margin:0 auto 16px;">
+      <div class="card-title" style="justify-content:center;">⏱️ Focus Timer (Pomodoro)</div>
+      <select class="form-select" id="timerSubject" style="margin-bottom:14px;">
+        <option value="Java">Belajar Java</option>
+        <option value="Mobile">Belajar Mobile/Android</option>
+        <option value="Jepang">Belajar Bahasa Jepang</option>
+        <option value="Inggris">Belajar Bahasa Inggris</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0;"><label class="form-label">Durasi Fokus (menit)</label><input
+            type="number" class="form-input" id="timerFocusMin" value="25" min="1" max="120"
+            onchange="updateTimerDuration()" /></div>
+        <div class="form-group" style="margin-bottom:0;"><label class="form-label">Durasi Istirahat
+            (menit)</label><input type="number" class="form-input" id="timerBreakMin" value="5" min="1" max="60"
+            onchange="updateTimerDuration()" /></div>
+      </div>
+      <div style="font-size:48px;font-weight:800;color:var(--accent);margin-bottom:10px;" id="timerDisplay">25:00</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;" id="timerMode">Sesi Fokus (25 menit)</div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="btn-primary" onclick="startFocusTimer()" id="timerStartBtn">▶️ Mulai</button>
+        <button class="btn-outline" onclick="pauseFocusTimer()" id="timerPauseBtn">⏸️ Pause</button>
+        <button class="btn-outline" onclick="resetFocusTimer()">↺ Reset</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Total Waktu per Subjek</div>
+      <div id="subjectMinutesList"></div>
+    </div>
+  </div>
+
+  <!-- 8. Skill Map -->
+  <div class="sb-section" id="sb-skillmap" style="display:none;">
+    <div class="card">
+      <div class="card-title">🗺️ Skill Map — Semua Roadmap</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Posisi belajarmu sekali lihat, seperti
+        skill tree game RPG.</div>
+      <div id="skillMapList"></div>
+    </div>
+  </div>
+
+  <!-- 10. Milestone -->
+  <div class="sb-section" id="sb-milestone" style="display:none;">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title">🚀 Milestone Otomatis</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Tercapai otomatis saat kamu melewati
+        ambang tertentu, plus progress ke milestone berikutnya.</div>
+      <div id="milestoneNextList" style="margin-bottom:14px;"></div>
+      <div id="milestoneList"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🎯 Milestone Pribadi (buat sendiri)</div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Target Milestone</label><input type="text" class="form-input"
+            id="customMilestoneText" placeholder="Lulus TOEFL 500" /></div>
+        <div class="form-group"><label class="form-label">Target Tanggal</label><input type="date" class="form-input"
+            id="customMilestoneDate" /></div>
+      </div>
+      <button class="btn-primary" onclick="addCustomMilestone()">+ Tambah Milestone Pribadi</button>
+      <div id="customMilestoneList" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 11. Semester Manager -->
+  <div class="sb-section" id="sb-inbox" style="display:none;">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title">🔍 Cari di Semua Semester</div>
+      <input type="text" class="form-input" placeholder="Cari mata kuliah... misal: Basis Data" id="semesterSearchInput"
+        oninput="searchSemester(this.value)" />
+      <div id="semesterSearchResult" style="margin-top:8px;font-size:12px;"></div>
+    </div>
+    <div class="filter-tabs" id="semesterTabs" style="margin-bottom:16px;flex-wrap:wrap;"></div>
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="card-title" style="margin-bottom:0;" id="semesterCardTitle">📚 Semester 1 — Mata Kuliah</div>
+        <div style="font-size:13px;font-weight:700;color:var(--accent);" id="semesterIPK">IPK: -</div>
+      </div>
+      <div id="courseList" style="margin-bottom:12px;"></div>
+      <div class="grid-3">
+        <input type="text" class="form-input" id="courseName" placeholder="Nama mata kuliah" />
+        <input type="number" class="form-input" id="courseSKS" placeholder="SKS" min="1" max="6" />
+        <select class="form-select" id="courseGrade">
+          <option value="">Belum ada nilai</option>
+          <option value="4">A (4.0)</option>
+          <option value="3.7">A- (3.7)</option>
+          <option value="3.3">B+ (3.3)</option>
+          <option value="3">B (3.0)</option>
+          <option value="2.7">B- (2.7)</option>
+          <option value="2.3">C+ (2.3)</option>
+          <option value="2">C (2.0)</option>
+          <option value="1">D (1.0)</option>
+          <option value="0">E (0)</option>
+        </select>
+      </div>
+      <button class="btn-primary" style="margin-top:10px;" onclick="addCourse()">+ Tambah Mata Kuliah</button>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">✅ Tugas Semester Ini</div>
+        <div id="semesterTasksList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📝 Catatan Semester Ini</div>
+        <div id="semesterNotesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. Career Mode -->
+  <div class="sb-section" id="sb-career" style="display:none;">
+    <div class="card">
+      <div class="card-title">🎓 Career Mode</div>
+      <div class="form-group"><label class="form-label">Target Karier</label>
+        <select class="form-select" id="careerTargetSelect" onchange="updateCareerTarget(this.value)"></select>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+        <span>Progress</span><strong id="careerProgress" style="color:var(--accent);">0%</strong>
+      </div>
+      <div class="progress-bar" style="margin-bottom:16px;">
+        <div class="progress-fill blue" id="careerBar" style="width:0%"></div>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px;">Skill yang kurang</div>
+      <div id="careerWeakSkills"></div>
+    </div>
+  </div>
+
+  <!-- 13. Portfolio Readiness Score -->
+  <div class="sb-section" id="sb-portfolio" style="display:none;">
+    <div class="card" style="text-align:center;">
+      <div class="card-title" style="justify-content:center;">💼 Portfolio Readiness Score</div>
+      <div style="font-size:42px;font-weight:800;color:var(--accent);" id="portfolioScoreVal">0/100</div>
+      <div class="progress-bar" style="margin:14px 0;">
+        <div class="progress-fill green" id="portfolioScoreBar" style="width:0%"></div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);" id="portfolioScoreVerdict">Mulai tambah project ke Portfolio
+        untuk lihat skor.</div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">Breakdown Kriteria</div>
+      <div id="portfolioBreakdown"></div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">Yang Masih Kurang</div>
+      <div id="portfolioMissingList"></div>
+    </div>
+  </div>
+</div>

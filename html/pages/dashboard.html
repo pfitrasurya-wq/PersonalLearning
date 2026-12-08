@@ -1,0 +1,140 @@
+<!-- ==================== DASHBOARD ==================== -->
+<div class="page active" id="page-dashboard">
+  <div class="grid-4" style="margin-bottom:16px;">
+    <div class="stat-card">
+      <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />
+        </svg></div>
+      <div class="stat-val" id="statNotes">32</div>
+      <div class="stat-label">Total Catatan</div>
+      <div class="stat-trend up" id="statNotesTrend">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 11 12 14 22 4" />
+          <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+        </svg></div>
+      <div class="stat-val" id="statTasks">14</div>
+      <div class="stat-label">Tugas Aktif</div>
+      <div class="stat-trend up" id="statTasksTrend">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 5h12M9 3v2m1.048 3.938A13.153 13.153 0 019 15a13.153 13.153 0 01-6-2.938" />
+          <path d="M17 21l4-4-4-4" />
+          <path d="M21 17H9" />
+        </svg></div>
+      <div class="stat-val" id="statVocab">218</div>
+      <div class="stat-label">Total Vocabulary</div>
+      <div class="stat-trend up" id="statVocabTrend">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" />
+        </svg></div>
+      <div class="stat-val" id="statGoals">5</div>
+      <div class="stat-label">Goals Aktif</div>
+      <div class="stat-trend up" id="statGoalsTrend">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg></div>
+      <div class="stat-val" id="statProjects">3</div>
+      <div class="stat-label">Mini Projects</div>
+      <div class="stat-trend up" id="statProjectsTrend">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="3 11 22 2 13 21 11 13 3 11" />
+        </svg></div>
+      <div class="stat-val" id="statRoadmap">62%</div>
+      <div class="stat-label">Roadmap Progress</div>
+      <div class="stat-trend up" id="statRoadmapTrend">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg></div>
+      <div class="stat-val" id="statStudyCases">7</div>
+      <div class="stat-label">Study Cases</div>
+      <div class="stat-trend up">AI-generated</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg></div>
+      <div class="stat-val" id="statXP">1,240</div>
+      <div class="stat-label">Total XP</div>
+      <div class="stat-trend up" id="statStreakTrend">-</div>
+    </div>
+  </div>
+
+  <div class="dash-main">
+    <div>
+      <!-- Daily Missions -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 11 12 14 22 4" />
+            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+          </svg>
+          Daily Mission — <span id="missionDate"></span>
+        </div>
+        <div id="missions"></div>
+        <div
+          style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;color:var(--text-muted);">Progress hari ini</span>
+          <span style="font-size:12px;font-weight:600;color:var(--accent);" id="missionProgress">2/4 selesai</span>
+        </div>
+        <div class="progress-bar" style="margin-top:6px;">
+          <div class="progress-fill blue" id="missionBar" style="width:50%"></div>
+        </div>
+      </div>
+
+      <!-- Deadline Terdekat -->
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          Deadline Terdekat
+        </div>
+        <div id="deadlineList"></div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Aktivitas -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          Aktivitas Minggu Ini
+        </div>
+        <div class="activity-chart" id="activityChart"></div>
+        <div class="act-labels" id="activityLabels"></div>
+      </div>
+
+      <!-- Roadmap Progress -->
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="3 11 22 2 13 21 11 13 3 11" />
+          </svg>
+          Roadmap Progress
+        </div>
+        <div id="dashRoadmapList"></div>
+      </div>
+    </div>
+  </div>
+</div>

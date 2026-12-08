@@ -1,0 +1,36 @@
+<!-- ==================== KNOWLEDGE BASE ==================== -->
+<div class="page" id="page-knowledge">
+  <div class="toolbar">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input type="text" placeholder="Cari catatan..." oninput="filterNotes(this.value)" />
+    </div>
+    <button class="btn-primary" onclick="openAddNote()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      Catatan Baru
+    </button>
+    <span id="noteSelCount" style="font-size:12px;color:var(--text-muted);align-self:center;">Pilih catatan untuk
+      export</span>
+    <button class="btn-outline" style="font-size:12px;" onclick="selectAllNotes()">Pilih Semua</button>
+    <button class="btn-outline" style="font-size:12px;" onclick="clearNoteSelection()">Batal Pilih</button>
+    <button class="btn-outline" onclick="exportNotesPDF()">📄 PDF</button>
+    <button class="btn-outline" onclick="exportNotesWord()">📝 Word</button>
+    <button class="btn-outline" onclick="exportNotesExcel()">📊 Excel</button>
+  </div>
+  <div class="filter-tabs" id="noteFilterTabs">
+    <div class="filter-tab active" onclick="filterNotesCat('all',this)">Semua</div>
+    <div class="filter-tab" onclick="filterNotesCat('kuliah',this)">📚 Kuliah</div>
+    <div class="filter-tab" onclick="filterNotesCat('jp',this)">🌸 Bahasa Jepang</div>
+    <div class="filter-tab" onclick="filterNotesCat('en',this)">🇬🇧 Bahasa Inggris</div>
+    <div class="filter-tab" onclick="filterNotesCat('mobile',this)">📱 Mobile Dev</div>
+    <div class="filter-tab" onclick="filterNotesCat('backend',this)">⚙️ Backend</div>
+    <div class="filter-tab" onclick="filterNotesCat('pribadi',this)">💭 Pribadi</div>
+  </div>
+  <div class="notes-grid" id="notesGrid"></div>
+</div>

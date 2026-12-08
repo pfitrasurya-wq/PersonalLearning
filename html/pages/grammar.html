@@ -1,0 +1,41 @@
+<!-- ==================== GRAMMAR ==================== -->
+<div class="page" id="page-grammar">
+  <div class="filter-tabs" style="margin-bottom:10px;">
+    <div class="filter-tab active" onclick="switchGrammarLang('en',this)">🇬🇧 Bahasa Inggris</div>
+    <div class="filter-tab" onclick="switchGrammarLang('jp',this)">🌸 Bahasa Jepang</div>
+  </div>
+  <div class="filter-tabs" style="margin-bottom:16px;" id="grammarEraTabs"></div>
+  <div class="grammar-card" id="grammarCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <span style="font-size:12px;color:var(--text-muted);" id="grammarQ">Pertanyaan 1 / 10</span>
+      <span class="badge blue" id="grammarScore">Skor: 0</span>
+    </div>
+    <div class="progress-bar" style="margin-bottom:16px;">
+      <div class="progress-fill blue" id="grammarBar" style="width:10%"></div>
+    </div>
+    <div class="grammar-q" id="grammarQuestion"></div>
+    <div id="grammarOptions"></div>
+    <div
+      style="margin-top:12px;padding:10px;background:var(--bg);border-radius:8px;font-size:13px;color:var(--text-muted);display:none;"
+      id="grammarExplain"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px;"><button class="btn-primary"
+        onclick="nextGrammar()" id="grammarNextBtn" style="display:none;">Soal Berikutnya →</button></div>
+  </div>
+  <div class="grid-3" style="margin-top:14px;">
+    <div
+      style="text-align:center;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);">
+      <div style="font-size:22px;font-weight:700;color:var(--success);" id="grammarCorrectCount">0</div>
+      <div style="font-size:12px;color:var(--text-muted);">Benar</div>
+    </div>
+    <div
+      style="text-align:center;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);">
+      <div style="font-size:22px;font-weight:700;color:var(--danger);" id="grammarWrongCount">0</div>
+      <div style="font-size:12px;color:var(--text-muted);">Salah</div>
+    </div>
+    <div
+      style="text-align:center;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);">
+      <div style="font-size:22px;font-weight:700;color:var(--accent);" id="grammarAccuracy">0%</div>
+      <div style="font-size:12px;color:var(--text-muted);">Akurasi</div>
+    </div>
+  </div>
+</div>

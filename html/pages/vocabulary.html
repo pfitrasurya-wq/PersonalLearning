@@ -1,0 +1,52 @@
+<!-- ==================== VOCABULARY ==================== -->
+<div class="page" id="page-vocabulary">
+  <div class="grid-3" style="margin-bottom:16px;">
+    <div class="stat-card">
+      <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 5h12M9 3v2m1.048 3.938A13.153 13.153 0 019 15a13.153 13.153 0 01-6-2.938" />
+          <path d="M17 21l4-4-4-4" />
+          <path d="M21 17H9" />
+        </svg></div>
+      <div class="stat-val" id="vocabTotal">218</div>
+      <div class="stat-label">Total Kosakata</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+        </svg></div>
+      <div class="stat-val" id="vocabJP">124</div>
+      <div class="stat-label">🌸 Bahasa Jepang</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="12" rx="1" />
+          <path d="M8 21h8M12 17v4" />
+        </svg></div>
+      <div class="stat-val" id="vocabEN">94</div>
+      <div class="stat-label">🇬🇧 Bahasa Inggris</div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input type="text" placeholder="Cari kata..." oninput="filterVocab(this.value)" />
+    </div>
+    <select class="form-select" style="width:auto;" onchange="filterVocabLang(this.value)">
+      <option value="all">Semua Bahasa</option>
+      <option value="jp">🌸 Jepang</option>
+      <option value="en">🇬🇧 Inggris</option>
+    </select>
+    <button class="btn-primary" onclick="openAddVocab()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      Tambah Kata
+    </button>
+  </div>
+  <div class="filter-tabs" id="vocabTypeTabs" style="margin-bottom:16px;flex-wrap:wrap;"></div>
+  <div id="vocabList"></div>
+</div>

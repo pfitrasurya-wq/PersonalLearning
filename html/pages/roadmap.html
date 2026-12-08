@@ -1,0 +1,61 @@
+<!-- ==================== ROADMAP ==================== -->
+<div class="page" id="page-roadmap">
+  <div class="toolbar">
+    <select class="form-select" style="width:auto;font-size:13px;" id="roadmapSelect"
+      onchange="switchRoadmap(this.value)"></select>
+    <button class="btn-outline" onclick="openModal('modalSkill')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      Tambah Skill
+    </button>
+    <button class="btn-outline" onclick="openManageRoadmap()">⚙️ Kelola Roadmap</button>
+    <div style="margin-left:auto;font-size:13px;color:var(--text-muted);">Progress: <strong id="roadmapProgress"
+        style="color:var(--accent);">62%</strong></div>
+  </div>
+  <div class="grid-2" style="align-items:start;">
+    <div style="display:flex;justify-content:center;">
+      <div class="skill-tree" id="skillTree"></div>
+    </div>
+    <div id="skillDetail">
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+          <span id="skillDetailName">REST API</span>
+          <span class="badge blue" style="margin-left:auto;" id="skillDetailStatus">Learning</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;" id="skillDetailDesc">Membangun RESTful API
+          menggunakan Spring Boot dan mengimplementasikan autentikasi JWT.</p>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:8px;">Materi</div>
+          <div id="skillMaterials"></div>
+        </div>
+        <div class="progress-bar" style="margin-bottom:6px;">
+          <div class="progress-fill blue" id="skillProgressBar" style="width:55%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);" id="skillProgressText">55% selesai</div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+          Mini Project: <span id="projectName">Expense Tracker API</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;" id="projectDesc">Buat REST API untuk
+          mencatat pengeluaran dan pemasukan bulanan dengan kategori.</p>
+        <div id="projectChecklist"></div>
+        <div class="progress-bar" style="margin-top:10px;">
+          <div class="progress-fill blue" id="projectProgressBar" style="width:40%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;" id="projectProgressText">40% selesai · 2/5
+          checklist</div>
+      </div>
+    </div>
+  </div>
+</div>

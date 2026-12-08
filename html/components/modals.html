@@ -1,0 +1,495 @@
+<!-- Add Note Modal -->
+<div class="modal-backdrop" id="modalNote">
+  <div class="modal">
+    <div class="modal-title" id="modalNoteTitle">📝 Tambah Catatan Baru</div>
+    <div class="form-group">
+      <label class="form-label">Judul</label>
+      <input type="text" class="form-input" placeholder="Masukkan judul catatan..." id="noteTitle" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kategori</label>
+      <select class="form-select" id="noteCat">
+        <option value="kuliah">Kuliah</option>
+        <option value="jp">Bahasa Jepang</option>
+        <option value="en">Bahasa Inggris</option>
+        <option value="mobile">Mobile Dev</option>
+        <option value="backend">Backend Dev</option>
+        <option value="pribadi">Pribadi</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Isi Catatan</label>
+      <textarea class="form-textarea" rows="5" placeholder="Tulis catatan kamu di sini..." id="noteContent"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tag (pisahkan dengan koma)</label>
+      <input type="text" class="form-input" placeholder="#android, #kotlin, #mvvm" id="noteTags" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Semester (opsional)</label>
+      <select class="form-select" id="noteSemester">
+        <option value="">Umum (tidak terikat semester)</option>
+        <option value="1">Semester 1</option>
+        <option value="2">Semester 2</option>
+        <option value="3">Semester 3</option>
+        <option value="4">Semester 4</option>
+        <option value="5">Semester 5</option>
+        <option value="6">Semester 6</option>
+        <option value="7">Semester 7</option>
+        <option value="8">Semester 8</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" id="noteDeleteBtn"
+        style="display:none;border-color:#fecaca;color:var(--danger);margin-right:auto;" onclick="deleteNote()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;">
+          <polyline points="3 6 5 6 21 6" />
+          <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m5 0V4a2 2 0 012-2h0a2 2 0 012 2v2" />
+        </svg>
+        Hapus
+      </button>
+      <button class="btn-outline" onclick="closeModal('modalNote')">Batal</button>
+      <button class="btn-primary" onclick="saveNote()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+          <polyline points="17 21 17 13 7 13 7 21" />
+          <polyline points="7 3 7 8 15 8" />
+        </svg>
+        Simpan
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Task Modal -->
+<div class="modal-backdrop" id="modalTask">
+  <div class="modal">
+    <div class="modal-title" id="modalTaskTitle">✅ Tambah Tugas Baru</div>
+    <div class="form-group">
+      <label class="form-label">Judul Tugas</label>
+      <input type="text" class="form-input" placeholder="Masukkan judul tugas..." id="taskTitle" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Deskripsi</label>
+      <textarea class="form-textarea" rows="3" placeholder="Deskripsi tugas..." id="taskDesc"></textarea>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Prioritas</label>
+        <select class="form-select" id="taskPriority">
+          <option value="high">🔴 High</option>
+          <option value="medium">🟡 Medium</option>
+          <option value="low">🟢 Low</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Deadline</label>
+        <input type="date" class="form-input" id="taskDeadline" />
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Semester</label>
+        <select class="form-select" id="taskSemester">
+          <option value="">Umum (tidak terikat semester)</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select class="form-select" id="taskStatus">
+          <option value="todo">⚪ Todo / Belum</option>
+          <option value="inprogress">🔵 In Progress / Sedang Dikerjakan</option>
+          <option value="done">🟢 Done / Selesai</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" id="taskDeleteBtn"
+        style="display:none;border-color:#fecaca;color:var(--danger);margin-right:auto;"
+        onclick="deleteTask()">Hapus</button>
+      <button class="btn-outline" onclick="closeModal('modalTask')">Batal</button>
+      <button class="btn-primary" onclick="saveTask()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Vocab Modal -->
+<div class="modal-backdrop" id="modalVocab">
+  <div class="modal">
+    <div class="modal-title" id="modalVocabTitle">📚 Tambah Kosakata</div>
+    <div class="form-group">
+      <label class="form-label">Bahasa</label>
+      <select class="form-select" id="vocabLang">
+        <option value="jp">🌸 Bahasa Jepang</option>
+        <option value="en">🇬🇧 Bahasa Inggris</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kata</label>
+      <input type="text" class="form-input" placeholder="勉強 / Perseverance" id="vocabWord" />
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Romaji / Pelafalan</label>
+        <input type="text" class="form-input" placeholder="benkyou" id="vocabRomaji" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Jenis Kata</label>
+        <select class="form-select" id="vocabType">
+          <option value="noun">Noun (Kata Benda)</option>
+          <option value="verb">Verb (Kata Kerja)</option>
+          <option value="adjective">Adjective (Kata Sifat)</option>
+          <option value="adverb">Adverb (Kata Keterangan)</option>
+          <option value="particle">Particle (Partikel)</option>
+          <option value="phrase">Phrase / Idiom</option>
+          <option value="other">Lainnya</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Arti</label>
+      <input type="text" class="form-input" placeholder="Belajar / Ketekunan" id="vocabMeaning" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Contoh Kalimat</label>
+      <input type="text" class="form-input" placeholder="毎日勉強しています..." id="vocabExample" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" id="vocabDeleteBtn"
+        style="display:none;border-color:#fecaca;color:var(--danger);margin-right:auto;"
+        onclick="deleteVocab()">Hapus</button>
+      <button class="btn-outline" onclick="closeModal('modalVocab')">Batal</button>
+      <button class="btn-primary" onclick="saveVocab()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Goal Modal -->
+<div class="modal-backdrop" id="modalGoal">
+  <div class="modal">
+    <div class="modal-title" id="modalGoalTitle">🎯 Tambah Goal</div>
+    <div class="form-group">
+      <label class="form-label">Nama Goal</label>
+      <input type="text" class="form-input" placeholder="JLPT N3, Portfolio, Internship..." id="goalName" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Deskripsi</label>
+      <textarea class="form-textarea" rows="2" placeholder="Deskripsikan goal kamu..." id="goalDesc"></textarea>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Target Tanggal</label>
+        <input type="date" class="form-input" id="goalDate" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <input type="text" class="form-input" placeholder="🎯" id="goalEmoji" maxlength="4" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Milestone / Breakdown Progress (satu per baris)</label>
+      <textarea class="form-textarea" rows="4"
+        placeholder="Vocabulary 300 kata&#10;Tata Bahasa N4&#10;Kanji N4&#10;Latihan Soal Mock Test"
+        id="goalMilestones"></textarea>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Progress goal akan dihitung otomatis dari
+        milestone yang sudah diceklis.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" id="goalDeleteBtn"
+        style="display:none;border-color:#fecaca;color:var(--danger);margin-right:auto;"
+        onclick="deleteGoal()">Hapus</button>
+      <button class="btn-outline" onclick="closeModal('modalGoal')">Batal</button>
+      <button class="btn-primary" onclick="saveGoal()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Goal Detail Modal -->
+<div class="modal-backdrop" id="modalGoalDetail">
+  <div class="modal">
+    <div class="modal-title" id="goalDetailTitle">🎯 Detail Goal</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;" id="goalDetailDesc"></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span
+        style="color:var(--text-muted)">Progress</span><strong id="goalDetailPct">0%</strong></div>
+    <div class="progress-bar" style="margin-bottom:14px;">
+      <div class="progress-fill blue" id="goalDetailBar" style="width:0%"></div>
+    </div>
+    <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px;">Milestone / Breakdown</div>
+    <div id="goalDetailMilestones" style="display:flex;flex-direction:column;gap:2px;margin-bottom:12px;"></div>
+    <div class="modal-footer">
+      <button class="btn-outline" style="border-color:#fecaca;color:var(--danger);margin-right:auto;"
+        onclick="closeModal('modalGoalDetail');quickDeleteGoal(currentGoalDetailId)">Hapus</button>
+      <button class="btn-outline" onclick="closeModal('modalGoalDetail')">Tutup</button>
+      <button class="btn-primary" onclick="closeModal('modalGoalDetail');editGoal(currentGoalDetailId)">✏️ Edit
+        Goal</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="modalProject">
+  <div class="modal">
+    <div class="modal-title" id="modalProjectTitle">🚀 Tambah Mini Project</div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <input type="text" class="form-input" placeholder="💰" maxlength="4" id="projEmoji" value="🚀" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nama Project</label>
+        <input type="text" class="form-input" placeholder="Expense Tracker API" id="projName" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tech Stack</label>
+      <input type="text" class="form-input" placeholder="Spring Boot · REST API · MySQL" id="projTech" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Checklist (satu per baris)</label>
+      <textarea class="form-textarea" rows="5"
+        placeholder="Setup project&#10;Buat database&#10;Implementasi fitur utama" id="projChecklist"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" id="projDeleteBtn"
+        style="display:none;border-color:#fecaca;color:var(--danger);margin-right:auto;"
+        onclick="deleteProject()">Hapus</button>
+      <button class="btn-outline" onclick="closeModal('modalProject')">Batal</button>
+      <button class="btn-primary" onclick="saveProject()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Portfolio Modal -->
+<div class="modal-backdrop" id="modalPortfolio">
+  <div class="modal">
+    <div class="modal-title" id="modalPortfolioTitle">💼 Tambah Portfolio</div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <input type="text" class="form-input" placeholder="🔢" maxlength="4" id="pfEmoji" value="💼" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nama Project</label>
+        <input type="text" class="form-input" placeholder="Calculator App" id="pfName" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Deskripsi</label>
+      <textarea class="form-textarea" rows="3" placeholder="Deskripsi singkat project..." id="pfDesc"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tech (pisahkan dengan koma)</label>
+      <input type="text" class="form-input" placeholder="Java, Swing" id="pfTech" />
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Tanggal</label>
+        <input type="text" class="form-input" placeholder="14 Jun 2025" id="pfDate" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Link Repo/Demo</label>
+        <input type="text" class="form-input" placeholder="github.com/user/repo" id="pfRepo" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" id="pfDeleteBtn"
+        style="display:none;border-color:#fecaca;color:var(--danger);margin-right:auto;"
+        onclick="deletePortfolio()">Hapus</button>
+      <button class="btn-outline" onclick="closeModal('modalPortfolio')">Batal</button>
+      <button class="btn-primary" onclick="savePortfolio()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Resource Modal -->
+<div class="modal-backdrop" id="modalResource">
+  <div class="modal">
+    <div class="modal-title" id="modalResourceTitle">🔗 Tambah Resource</div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <input type="text" class="form-input" placeholder="📚" maxlength="4" id="resEmoji" value="🔗" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tipe</label>
+        <select class="form-select" id="resType">
+          <option value="YouTube">YouTube</option>
+          <option value="Artikel">Artikel</option>
+          <option value="PDF">PDF</option>
+          <option value="Ebook">Ebook</option>
+          <option value="Dokumentasi">Dokumentasi</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nama Resource</label>
+      <input type="text" class="form-input" placeholder="Android Developer Roadmap 2024" id="resName" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">URL / Sumber</label>
+      <input type="text" class="form-input" placeholder="developer.android.com" id="resUrl" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kategori</label>
+      <input type="text" class="form-input" placeholder="Bahasa Jepang, Bahasa Inggris, Mobile Developer, dst"
+        id="resCategory" list="resCategoryOptions" />
+      <datalist id="resCategoryOptions"></datalist>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select class="form-select" id="resStatus">
+        <option value="not-started">Belum Mulai</option>
+        <option value="reading">Sedang Baca</option>
+        <option value="completed">Selesai</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" id="resDeleteBtn"
+        style="display:none;border-color:#fecaca;color:var(--danger);margin-right:auto;"
+        onclick="deleteResource()">Hapus</button>
+      <button class="btn-outline" onclick="closeModal('modalResource')">Batal</button>
+      <button class="btn-primary" onclick="saveResource()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Skill (Roadmap) Modal -->
+<div class="modal-backdrop" id="modalSkill">
+  <div class="modal">
+    <div class="modal-title">🌱 Tambah Skill ke Roadmap</div>
+    <div class="form-group">
+      <label class="form-label">Nama Skill</label>
+      <input type="text" class="form-input" placeholder="GraphQL API" id="skillName" />
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">XP</label>
+        <input type="number" class="form-input" placeholder="150" id="skillXP" value="100" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status Awal</label>
+        <select class="form-select" id="skillStatus">
+          <option value="available">▷ Tersedia</option>
+          <option value="locked">🔒 Terkunci</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Materi (pisahkan dengan koma)</label>
+      <input type="text" class="form-input" placeholder="Query, Mutation, Resolver" id="skillMaterialsInput" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modalSkill')">Batal</button>
+      <button class="btn-primary" onclick="saveSkill()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manage Roadmap Modal (CRUD) -->
+<div class="modal-backdrop" id="modalManageRoadmap">
+  <div class="modal">
+    <div class="modal-title">⚙️ Kelola Roadmap</div>
+    <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:8px;">Daftar Roadmap</div>
+    <div id="roadmapManageList"
+      style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;max-height:200px;overflow-y:auto;"></div>
+    <div style="border-top:1px solid var(--border);padding-top:14px;">
+      <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:8px;">+ Tambah Roadmap Baru</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Nama Roadmap</label>
+          <input type="text" class="form-input" placeholder="UI/UX Design" id="newRoadmapName" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Emoji</label>
+          <input type="text" class="form-input" placeholder="🎨" id="newRoadmapEmoji" maxlength="4" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Skill Pertama</label>
+        <input type="text" class="form-input" placeholder="Design Basics" id="newRoadmapSkill" />
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="addRoadmap()">Tambah
+        Roadmap</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modalManageRoadmap')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Roadmap Name/Emoji Modal -->
+<div class="modal-backdrop" id="modalEditRoadmap">
+  <div class="modal">
+    <div class="modal-title">✏️ Edit Roadmap</div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Nama Roadmap</label>
+        <input type="text" class="form-input" id="editRoadmapName" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <input type="text" class="form-input" id="editRoadmapEmoji" maxlength="4" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modalEditRoadmap')">Batal</button>
+      <button class="btn-primary" onclick="saveEditRoadmap()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Meeting Notes Modal (Catatan Summary per Pertemuan 1-14) -->
+<div class="modal-backdrop" id="modalMeetingNotes">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-title" id="meetingNotesTitle">📝 Catatan Pertemuan</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;" id="meetingPillList"></div>
+    <div class="form-group">
+      <label class="form-label" id="meetingNumLabel">Ringkasan Pertemuan 1</label>
+      <textarea class="form-textarea" rows="6" id="meetingSummaryInput"
+        placeholder="Tulis ringkasan materi yang dibahas di pertemuan ini..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modalMeetingNotes')">Tutup</button>
+      <button class="btn-primary" onclick="saveMeetingNote()">💾 Simpan Pertemuan Ini</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Achievement Modal -->
+<div class="modal-backdrop" id="modalAchievement">
+  <div class="modal">
+    <div class="modal-title" id="modalAchTitle">🏆 Tambah Achievement</div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <input type="text" class="form-input" placeholder="🏆" maxlength="4" id="achEmoji" value="🏆" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Progress (%)</label>
+        <input type="number" class="form-input" placeholder="0" min="0" max="100" id="achProgress" value="0" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nama Achievement</label>
+      <input type="text" class="form-input" placeholder="Konsisten Belajar" id="achName" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Deskripsi</label>
+      <textarea class="form-textarea" rows="2" placeholder="Syarat untuk membuka achievement ini..."
+        id="achDesc"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" id="achDeleteBtn"
+        style="display:none;border-color:#fecaca;color:var(--danger);margin-right:auto;"
+        onclick="deleteAchievement()">Hapus</button>
+      <button class="btn-outline" onclick="closeModal('modalAchievement')">Batal</button>
+      <button class="btn-primary" onclick="saveAchievement()">Simpan</button>
+    </div>
+  </div>
+</div>
